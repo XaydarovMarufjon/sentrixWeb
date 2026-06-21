@@ -1,0 +1,32 @@
+{
+  "name": "sentrix-site",
+  "version": "1.0.0",
+  "description": "sentriX product website built with Angular.",
+  "private": true,
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve --host localhost --port 4021",
+    "build": "ng build --configuration production",
+    "watch": "ng build --watch --configuration development",
+    "audit": "npm audit --audit-level=moderate"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || ^26.0.0",
+    "npm": ">=10"
+  },
+  "dependencies": {
+    "@angular/common": "^22.0.1",
+    "@angular/compiler": "^22.0.1",
+    "@angular/core": "^22.0.1",
+    "@angular/platform-browser": "^22.0.1",
+    "@angular/router": "^22.0.1",
+    "rxjs": "^7.8.2",
+    "zone.js": "^0.15.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.0.1",
+    "@angular/cli": "^22.0.1",
+    "@angular/compiler-cli": "^22.0.1",
+    "typescript": "~6.0.0"
+  }
+}

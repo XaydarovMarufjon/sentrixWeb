@@ -1,0 +1,940 @@
+<div class="cosmos"></div>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="sentriX bosh sahifa">
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <g class="core">
+          <circle cx="16" cy="16" r="13" stroke="#00e5c0" stroke-opacity=".35" stroke-width="1"/>
+          <circle cx="16" cy="16" r="9" stroke="#00e5c0" stroke-opacity=".2" stroke-width="1" stroke-dasharray="2 4"/>
+          <path d="M9 9 L23 23 M23 9 L9 23" stroke="#00e5c0" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="2.4" fill="#00e5c0"/>
+        </g>
+      </svg>
+      <span class="word">sentri<span style="color:var(--teal)">X</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Asosiy">
+      <a href="#features">Imkoniyatlar</a>
+      <a href="#deployment">Qanday ishlaydi</a>
+      <a href="#security">Xavfsizlik</a>
+      <a href="#pricing">Narxlar</a>
+      <a href="#about">Biz haqimizda</a>
+      <a href="#download">Yuklab olish</a>
+    </nav>
+    <div class="nav-right">
+      <div class="lang-switch" role="group" aria-label="Language selector">
+        <button type="button" class="lang" [class.active]="language === 'uz'" (click)="setLanguage('uz')" aria-label="O'zbek tili">UZ</button>
+        <button type="button" class="lang" [class.active]="language === 'ru'" (click)="setLanguage('ru')" aria-label="Русский язык">RU</button>
+        <button type="button" class="lang" [class.active]="language === 'en'" (click)="setLanguage('en')" aria-label="English language">EN</button>
+      </div>
+      <a href="#contact" class="btn btn-primary">Demo so'rash</a>
+    </div>
+  </div>
+</header>
+
+<a id="top"></a>
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Offline SOC stack</span>
+      <h1><span class="accent">sentriX</span> — air-gapped monitoring platformasi</h1>
+      <p class="lead">Ichki tarmoq va internet trafigini 24/7 kuzatadigan hushyor tizim — hujum, zaiflik va shubhali harakatni real vaqtda aniqlaydi. Eng katta qulaylik: butunlay internetsiz, 100% o'z serveringizda ishlay oladi.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Bepul demo olish →</a>
+        <a href="#deployment" class="btn btn-ghost">Qanday ishlaydi?</a>
+      </div>
+      <p style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted-2);margin-top:14px;letter-spacing:0">Ichki + internet trafik nazorati · Ma'lumot 100% sizda · Internetsiz ishlay oladi</p>
+      <div class="hero-meta">
+        <div class="hmeta"><b>24/7</b><span>Monitoring</span></div>
+        <div class="hmeta"><b>100%</b><span>Ma'lumot sizda</span></div>
+        <div class="hmeta"><b>0</b><span>Internet talabi</span></div>
+      </div>
+    </div>
+
+    <div class="product-stage reveal">
+      <div class="product-orbit">
+        <div id="overviewScreen" class="product-screen" role="img" tabindex="0" aria-label="sentriX dashboard preview: danger zone, service health, CVE va host metrikalari">
+          <div class="g-top">
+            <div class="g-title"><span class="g-menu"><i></i><i></i><i></i></span>sentriX&nbsp;/&nbsp;<b>Overview</b></div>
+            <div class="g-time"><span class="g-live"></span>Last 1 hour&nbsp;·&nbsp;5s</div>
+          </div>
+
+          <div class="g-statrow">
+            <div class="gstat sev-crit">
+              <div class="gh">DANGER ZONE</div>
+              <div class="gv">HIGH</div>
+              <div class="gsub">risk 78 / 100</div>
+            </div>
+            <div class="gstat sev-ok">
+              <div class="gh">Wazuh alerts</div>
+              <div class="gv">128</div>
+              <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,15 9,13 18,14 27,9 36,11 45,6 54,8 64,4"/></svg>
+            </div>
+            <div class="gstat sev-warn">
+              <div class="gh">Suricata IDS</div>
+              <div class="gv">17</div>
+              <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,12 9,14 18,8 27,15 36,7 45,13 54,9 64,11"/></svg>
+            </div>
+            <div class="gstat sev-high">
+              <div class="gh">Critical CVE</div>
+              <div class="gv">04</div>
+              <svg class="spark" viewBox="0 0 64 20" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,17 9,17 18,15 27,15 36,12 45,12 54,9 64,9"/></svg>
+            </div>
+          </div>
+
+          <div class="g-row2">
+            <div class="gpanel gp-series">
+              <div class="gph">Threat history <span>last 1h</span></div>
+              <svg class="gseries" viewBox="0 0 300 96" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gsfill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="rgba(0,229,192,.35)"/>
+                    <stop offset="1" stop-color="rgba(0,229,192,0)"/>
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="24" x2="300" y2="24"/><line x1="0" y1="48" x2="300" y2="48"/><line x1="0" y1="72" x2="300" y2="72"/>
+                <path class="area" d="M0 80 L30 70 L60 74 L90 52 L120 60 L150 34 L180 44 L210 26 L240 40 L270 20 L300 30 L300 96 L0 96 Z" fill="url(#gsfill)"/>
+                <polyline class="ln ln-teal" points="0,80 30,70 60,74 90,52 120,60 150,34 180,44 210,26 240,40 270,20 300,30"/>
+                <polyline class="ln ln-warn" points="0,88 30,84 60,86 90,78 120,82 150,72 180,80 210,70 240,76 270,66 300,72"/>
+              </svg>
+              <div class="glegend"><span class="lg lg-teal">Wazuh</span><span class="lg lg-warn">Suricata</span></div>
+            </div>
+            <div class="gpanel gp-sev">
+              <div class="gph">CVE severity</div>
+              <div class="bargauge">
+                <div class="brow"><span>Critical</span><div class="bbar"><i class="sev-crit" style="width:26%"></i></div><b>4</b></div>
+                <div class="brow"><span>High</span><div class="bbar"><i class="sev-high" style="width:52%"></i></div><b>11</b></div>
+                <div class="brow"><span>Medium</span><div class="bbar"><i class="sev-warn" style="width:78%"></i></div><b>23</b></div>
+                <div class="brow"><span>Low</span><div class="bbar"><i class="sev-ok" style="width:40%"></i></div><b>9</b></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gpanel gp-svc">
+            <div class="gph">Service health <span>9 containers</span></div>
+            <div class="service-list">
+              <div class="svc"><b>Grafana</b><i></i></div>
+              <div class="svc"><b>Prometheus</b><i></i></div>
+              <div class="svc"><b>Wazuh indexer</b><i></i></div>
+              <div class="svc"><b>Suricata feed</b><i class="warn"></i></div>
+              <div class="svc"><b>PostgreSQL</b><i></i></div>
+              <div class="svc"><b>Alert receiver</b><i></i></div>
+            </div>
+          </div>
+
+          <div class="screen-foot">
+            <span class="ds ds-1">OpenSearch</span>
+            <span class="ds ds-2">Prometheus</span>
+            <span class="ds ds-3">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THREATS ===================== -->
+<section id="threats">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Tahdid qamrovi</span>
+      <h2>Qaysi hujumlarni ko'radi</h2>
+      <p>sentriX faqat ichki tarmoqni emas, internetga chiqayotgan real trafikni ham kuzatadi. Hujumni real vaqtda aniqlaydi va ogohlantiradi.</p>
+    </div>
+
+    <div class="capture reveal">
+      <div class="cstep"><span class="cnum">1</span><div><b>SPAN / mirror port</b><p>Switch yoki firewall barcha internet va ichki trafik nusxasini yuboradi.</p></div></div>
+      <div class="carrow">→</div>
+      <div class="cstep"><span class="cnum">2</span><div><b>Passiv tahlil</b><p>Suricata trafikni tinglaydi — to'xtatmaydi, sekinlik bermaydi.</p></div></div>
+      <div class="carrow">→</div>
+      <div class="cstep"><span class="cnum">3</span><div><b>Dashboard alert</b><p>Hujum aniqlansa, bitta oynada darhol ogohlantirish chiqadi.</p></div></div>
+    </div>
+
+    <div class="threat-grid">
+      <div class="card reveal">
+        <span class="tag">Tarmoq · internet trafigi</span>
+        <h3>Tarmoq va internet hujumlarini ko'radi</h3>
+        <ul class="tlist">
+          <li>Tarmog'ingizni yashirin o'rganishga urinish (port skan)</li>
+          <li>Ma'lum zaifliklardan foydalanib kirishga urinish (exploit)</li>
+          <li>Veb-saytlaringizga hujum (SQL injection, XSS)</li>
+          <li>Parolni terib topishga urinish (brute-force)</li>
+          <li>Zararli dastur tashqi serverga ulanishi (C2)</li>
+          <li>Virus va shifrlovchi dastur (ransomware) yuklanishi</li>
+          <li>Yashirin kanal orqali ma'lumot o'tkazish (DNS tunneling)</li>
+          <li>Maxfiy ma'lumotning tashqariga oqib chiqishi</li>
+          <li>Xizmatni ishdan chiqarishga urinish (DoS hujum)</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Host · server ichida</span>
+        <h3>Server ichidagi xavfni ko'radi</h3>
+        <ul class="tlist">
+          <li>Shubhali yoki ruxsatsiz tizimga kirish</li>
+          <li>Muhim fayllarning ruxsatsiz o'zgartirilishi</li>
+          <li>Yashirin zararli dastur va huquqni oshirish</li>
+          <li>Tizim sozlamalarining ruxsatsiz o'zgarishi</li>
+          <li>Ma'lum virus fayllarining aniqlanishi</li>
+          <li>Loglardagi g'ayrioddiy xavfsizlik hodisalari</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Zaiflik · proaktiv</span>
+        <h3>Zaifliklarni oldindan topadi</h3>
+        <ul class="tlist">
+          <li>Xavfli ochiq zaifliklar (critical / high)</li>
+          <li>Eskirgan dasturlar va standart parollar</li>
+          <li>Himoyasiz qoldirilgan panel va xato sozlash</li>
+          <li>Internetga ochiq xizmatlaringiz tekshiruvi</li>
+          <li>Zaifliklar xavf darajasi bo'yicha ko'rsatiladi</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="threat-note reveal">Internet bilan ishlaganda perimetr trafigini, air-gapped rejimda ichki segmentlarni kuzatadi — har ikkalasida ham ma'lumot serveringizdan chiqmaydi. Eslatma: sentriX hujumni ko'radi va ogohlantiradi (IDS); bloklash firewall yoki operator choralari bilan amalga oshiriladi.</p>
+  </div>
+</section>
+
+<!-- ===================== NETWORK 3D ===================== -->
+<section id="network">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Tarmoq topologiyasi</span>
+      <h2>Butun tarmog'ingiz — bitta serverga ulanadi</h2>
+      <p>MikroTik routerlar, firewall va switch tarmoqni boshqaradi. Har bir kompyuter, server va ish stansiyasiga agent o'rnatiladi — hammasi sentriX serveriga ma'lumot uzatadi va bitta joydan kuzatiladi.</p>
+    </div>
+    <div class="net-scene reveal">
+      <div class="net-stage">
+        <svg class="net-lines" viewBox="0 0 900 460" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="srvglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(0,229,192,.38)"/>
+              <stop offset="100%" stop-color="rgba(0,229,192,0)"/>
+            </radialGradient>
+            <filter id="ng" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>
+          </defs>
+          <ellipse cx="720" cy="210" rx="160" ry="150" fill="url(#srvglow)"/>
+          <g fill="none" stroke-width="1.6" stroke-linecap="round">
+            <path d="M90 60 H250" stroke="rgba(255,159,67,.4)"/>
+            <path d="M250 60 H410" stroke="rgba(61,215,198,.4)"/>
+            <path d="M410 60 C 300 60, 300 200, 235 200" stroke="rgba(74,168,255,.3)"/>
+            <path d="M410 60 C 470 100, 470 150, 470 200" stroke="rgba(74,168,255,.3)"/>
+            <path d="M410 60 C 300 60, 300 355, 235 355" stroke="rgba(74,168,255,.3)"/>
+            <path d="M410 60 C 470 130, 470 250, 470 355" stroke="rgba(74,168,255,.3)"/>
+            <path d="M410 60 C 640 60, 640 210, 720 210" stroke="rgba(0,229,192,.45)" stroke-dasharray="5 5"/>
+            <path d="M235 200 C 480 200, 560 210, 720 210" stroke="rgba(107,92,255,.4)" stroke-dasharray="5 5"/>
+            <path d="M470 200 C 580 200, 620 210, 720 210" stroke="rgba(107,92,255,.4)" stroke-dasharray="5 5"/>
+            <path d="M235 355 C 480 355, 560 210, 720 210" stroke="rgba(107,92,255,.4)" stroke-dasharray="5 5"/>
+            <path d="M470 355 C 580 355, 620 210, 720 210" stroke="rgba(107,92,255,.4)" stroke-dasharray="5 5"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#8b93ab">
+            <text x="600" y="120" text-anchor="middle">mirror</text>
+            <text x="600" y="300" text-anchor="middle">agentlar</text>
+          </g>
+          <circle cx="720" cy="210" r="12" fill="none" stroke="#00e5c0" stroke-width="1.3"><animate attributeName="r" values="16;76" dur="2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="2.8s" repeatCount="indefinite"/></circle>
+          <g filter="url(#ng)">
+            <circle r="3.2" fill="#ff9f43"><animateMotion dur="1.7s" repeatCount="indefinite" path="M90 60 H250"/></circle>
+            <circle r="3.2" fill="#3dd7c6"><animateMotion dur="1.7s" repeatCount="indefinite" path="M250 60 H410"/></circle>
+            <circle r="3.4" fill="#00e5c0"><animateMotion dur="2.6s" repeatCount="indefinite" path="M410 60 C 640 60, 640 210, 720 210"/></circle>
+            <circle r="3.4" fill="#00e5c0"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M410 60 C 640 60, 640 210, 720 210"/></circle>
+            <circle r="3.2" fill="#6b5cff"><animateMotion dur="2.4s" repeatCount="indefinite" path="M235 200 C 480 200, 560 210, 720 210"/></circle>
+            <circle r="3.2" fill="#6b5cff"><animateMotion dur="2.4s" begin=".6s" repeatCount="indefinite" path="M470 200 C 580 200, 620 210, 720 210"/></circle>
+            <circle r="3.2" fill="#6b5cff"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M235 355 C 480 355, 560 210, 720 210"/></circle>
+            <circle r="3.2" fill="#6b5cff"><animateMotion dur="2.4s" begin="1.8s" repeatCount="indefinite" path="M470 355 C 580 355, 620 210, 720 210"/></circle>
+          </g>
+        </svg>
+
+        <div class="nnode router" style="left:10%;top:13%;--z:24px">
+          <span class="nico"><svg viewBox="0 0 24 24"><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 16.5h.01M11 16.5h.01"/><path d="M8 9l4-4 4 4M12 5v8"/></svg></span>
+          <div><b>MikroTik</b><span>gateway</span></div>
+        </div>
+        <div class="nnode fw" style="left:27.8%;top:13%;--z:24px">
+          <span class="nico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M3 14h18M9 4v5M15 9v5M9 14v6"/></svg></span>
+          <div><b>Firewall</b><span>perimetr</span></div>
+        </div>
+        <div class="nnode sw" style="left:45.6%;top:13%;--z:34px">
+          <span class="nico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="9" rx="1.5"/><path d="M7 12.5h.01M11 12.5h.01M15 12.5h.01M18 12.5h.01"/></svg></span>
+          <div><b>Switch</b><span>core · SPAN</span></div>
+        </div>
+        <div class="nnode agent" style="left:26.1%;top:43.5%;--z:30px">
+          <span class="nico"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><circle cx="10.3" cy="7.3" r="1.5"/><circle cx="13.7" cy="7.3" r="1.5"/><path d="M11.8 7.3h.4"/></svg></span>
+          <div><b>Server</b><span>agent</span></div>
+        </div>
+        <div class="nnode agent" style="left:52.2%;top:43.5%;--z:30px">
+          <span class="nico"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><circle cx="10.3" cy="7.3" r="1.5"/><circle cx="13.7" cy="7.3" r="1.5"/><path d="M11.8 7.3h.4"/></svg></span>
+          <div><b>Kompyuter</b><span>agent</span></div>
+        </div>
+        <div class="nnode agent" style="left:26.1%;top:77.2%;--z:30px">
+          <span class="nico"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><circle cx="10.3" cy="7.3" r="1.5"/><circle cx="13.7" cy="7.3" r="1.5"/><path d="M11.8 7.3h.4"/></svg></span>
+          <div><b>Ish stansiyasi</b><span>agent</span></div>
+        </div>
+        <div class="nnode agent" style="left:52.2%;top:77.2%;--z:30px">
+          <span class="nico"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><circle cx="10.3" cy="7.3" r="1.5"/><circle cx="13.7" cy="7.3" r="1.5"/><path d="M11.8 7.3h.4"/></svg></span>
+          <div><b>Kompyuter</b><span>agent</span></div>
+        </div>
+        <div class="nnode server" style="left:80%;top:45.7%;--z:82px">
+          <span class="nico"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="8" rx="1.5"/><rect x="4" y="13" width="16" height="8" rx="1.5"/><path d="M7.5 7h.01M7.5 17h.01"/></svg></span>
+          <div><b>sentriX</b><span>server · yadro</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST ===================== -->
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-top reveal">
+      <span class="lab">Nega ishonish mumkin</span>
+      <div class="logo-row">
+        <span class="logo-chip">Sinovdan o'tgan ochiq texnologiyalar</span>
+        <span class="logo-chip">Yaxlitlik tekshiruvi bilan yetkaziladi</span>
+        <span class="logo-chip">Tez va xavfsiz o'rnatish</span>
+        <span class="logo-chip">Avtomatik holat nazorati</span>
+        <span class="logo-chip">100% offline ishlay oladi</span>
+      </div>
+    </div>
+    <div class="quote reveal">
+      <div class="mark">✓</div>
+      <div>
+        <p>sentriX butun tizimni — barcha dasturlar, sozlamalar va xavfsizlik qoidalari bilan birga — bitta tayyor paketda yetkazadi. Serveringizda ochiladi, tekshiriladi va ishga tushadi.</p>
+        <div class="by">Tayyor paket → yaxlitlik tekshiruvi → o'rnatish → holat nazorati</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Himoya qatlamlari</span>
+      <h2>Tashkilotingizni himoya qiluvchi asosiy qatlamlar</h2>
+      <p>sentriX bir nechta kuchli xavfsizlik vositasini bitta sodda, tayyor mahsulotga birlashtiradi — alohida sozlash shart emas.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="card reveal">
+        <span class="tag">Serverlar himoyasi</span>
+        <div class="ix"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3l8 4v5c0 4.5-3 7.5-8 9-5-1.5-8-4.5-8-9V7l8-4z"/></svg></div>
+        <h3>Serverlar va kompyuterlarni himoya qiladi</h3>
+        <p>Har bir serverdagi loglar, fayl o'zgarishlari va shubhali harakatlarni kuzatadi. Xavf paydo bo'lsa, darhol ogohlantiradi. (Wazuh asosida)</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Tarmoq nazorati</span>
+        <div class="ix"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+        <h3>Tarmoq va internet trafigini tekshiradi</h3>
+        <p>Internetga chiqayotgan va kiruvchi trafikni real vaqtda tahlil qiladi, hujumlarni aniqlaydi — tarmoqqa sekinlik bermasdan. (Suricata asosida)</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Zaiflik tekshiruvi</span>
+        <div class="ix"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>Zaifliklarni oldindan topadi</h3>
+        <p>Tizimlaringizdagi ochiq zaifliklarni avtomatik skanlaydi va xavf darajasi bo'yicha tartiblab ko'rsatadi. (Nuclei asosida)</p>
+      </div>
+      <div class="card reveal">
+        <span class="tag">Ogohlantirish</span>
+        <div class="ix"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+        <h3>Muhim hodisalardan darhol xabardor qiladi</h3>
+        <p>Barcha xavfsizlik ogohlantirishlari bitta joyga to'planadi va lokal jurnalga yoziladi — hech narsa e'tibordan chetda qolmaydi.</p>
+      </div>
+      <div class="card wide reveal">
+        <div class="ix"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg></div>
+        <div class="txt">
+          <span class="tag">Hammasi bitta oynada</span>
+          <h3>Butun xavfsizlik holati — bitta ekranda</h3>
+          <p>Tarmoq holati, hujum tarixi, zaifliklar, serverlar va loglar — hammasi bitta sodda boshqaruv panelida. Bir qarashda umumiy xavf darajasini ko'rasiz.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ARCHITECTURE ===================== -->
+<section id="architecture">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ma'lumot oqimi</span>
+      <h2>Sensorlardan lokal dashboardgacha</h2>
+      <p>Grafana uchta datasource bilan ishlaydi: Wazuh Indexer/OpenSearch, Prometheus va PostgreSQL. Tashqi servisga ma'lumot yuborilmaydi.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-list reveal">
+        <div class="flow-row"><span class="dot"></span><div class="ft"><b>Suricata → Wazuh</b> <span>— eve.json va wazuh-alerts.json orqali</span></div></div>
+        <div class="flow-row"><span class="dot"></span><div class="ft"><b>Wazuh Indexer</b> <span>— wazuh-alerts-* OpenSearch datasource</span></div></div>
+        <div class="flow-row"><span class="dot"></span><div class="ft"><b>node_exporter → Prometheus</b> <span>— CPU, RAM, disk va servis health</span></div></div>
+        <div class="flow-row"><span class="dot"></span><div class="ft"><b>NucleiDB → PostgreSQL</b> <span>— nuclei_results va CVE findings</span></div></div>
+        <div class="flow-row"><span class="dot"></span><div class="ft"><b>Grafana → alert receiver</b> <span>— lokal webhook va /var/log/alerts.log</span></div></div>
+        <div class="flow-row"><span class="dot"></span><div class="ft"><b>Nginx sentriX proxy</b> <span>— Grafana'ni LAN uchun :13000 portga chiqaradi</span></div></div>
+      </div>
+      <div class="flow-panel reveal">
+        <svg id="flowsvg" viewBox="0 -56 360 336" width="100%" fill="none" aria-label="sentriX konvergensiya diagrammasi — Suricata Wazuhga, ma'lumotlar yadroga oqib kelmoqda">
+          <defs>
+            <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="2.2" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing=".08em">
+            <!-- guide paths -->
+            <g stroke="rgba(140,160,200,.22)" stroke-width="1" stroke-dasharray="2 5">
+              <path d="M70 -16 L70 20"/>
+              <path d="M130 42 C 200 42, 210 120, 244 132"/>
+              <path d="M130 140 H244"/>
+              <path d="M130 238 C 200 238, 210 152, 244 148"/>
+            </g>
+            <!-- suricata source (feeds Wazuh via eve.json) -->
+            <rect x="10" y="-50" width="120" height="34" rx="8" fill="#0f1320" stroke="#3dd7c6" stroke-opacity=".45"/>
+            <text x="70" y="-31" fill="#e7ebf6" text-anchor="middle">SURICATA</text>
+            <text x="70" y="-20" fill="#8b93ab" text-anchor="middle" font-size="9">eve.json · NIDS</text>
+            <!-- stores -->
+            <rect x="10" y="20" width="120" height="44" rx="8" fill="#141829" stroke="#00e5c0" stroke-opacity=".4"/>
+            <text x="70" y="40" fill="#e7ebf6" text-anchor="middle">WAZUH IDX</text>
+            <text x="70" y="54" fill="#8b93ab" text-anchor="middle">opensearch</text>
+            <rect x="10" y="118" width="120" height="44" rx="8" fill="#141829" stroke="#6b5cff" stroke-opacity=".4"/>
+            <text x="70" y="138" fill="#e7ebf6" text-anchor="middle">PROMETHEUS</text>
+            <text x="70" y="152" fill="#8b93ab" text-anchor="middle">metrics</text>
+            <rect x="10" y="216" width="120" height="44" rx="8" fill="#141829" stroke="#ff9f43" stroke-opacity=".4"/>
+            <text x="70" y="236" fill="#e7ebf6" text-anchor="middle">POSTGRES</text>
+            <text x="70" y="250" fill="#8b93ab" text-anchor="middle">nuclei</text>
+            <!-- grafana core -->
+            <rect x="244" y="96" width="106" height="88" rx="10" fill="#10131f" stroke="#00e5c0" stroke-width="1.2"/>
+            <!-- arrival pulse rings (data reaching sentriX) -->
+            <circle cx="297" cy="140" r="8" fill="none" stroke="#00e5c0" stroke-width="1.2">
+              <animate attributeName="r" values="10;46" dur="2.4s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values=".55;0" dur="2.4s" repeatCount="indefinite"/>
+            </circle>
+            <circle cx="297" cy="140" r="8" fill="none" stroke="#00e5c0" stroke-width="1.2">
+              <animate attributeName="r" values="10;46" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values=".55;0" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+            </circle>
+            <!-- server (sentriX yadro) -->
+            <g>
+              <rect x="280" y="106" width="34" height="15" rx="2.5" fill="#0c1018" stroke="#00e5c0" stroke-width="1.2"/>
+              <circle cx="285.5" cy="113.5" r="1.7" fill="#00e5c0"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
+              <line x1="300" y1="110.5" x2="309" y2="110.5" stroke="#8b93ab" stroke-width="1"/>
+              <line x1="300" y1="116.5" x2="309" y2="116.5" stroke="#8b93ab" stroke-width="1"/>
+              <rect x="280" y="124" width="34" height="15" rx="2.5" fill="#0c1018" stroke="#00e5c0" stroke-width="1.2"/>
+              <circle cx="285.5" cy="131.5" r="1.7" fill="#00e5c0"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" begin=".8s" repeatCount="indefinite"/></circle>
+              <line x1="300" y1="128.5" x2="309" y2="128.5" stroke="#8b93ab" stroke-width="1"/>
+              <line x1="300" y1="134.5" x2="309" y2="134.5" stroke="#8b93ab" stroke-width="1"/>
+            </g>
+            <text x="297" y="172" fill="#00e5c0" text-anchor="middle" font-size="11">sentriX</text>
+            <!-- flowing data packets -->
+            <g filter="url(#glow)">
+              <circle r="2.6" fill="#3dd7c6"><animateMotion dur="1.5s" repeatCount="indefinite" path="M70 -16 L70 20"/></circle>
+              <circle r="2.6" fill="#3dd7c6"><animateMotion dur="1.5s" begin="0.75s" repeatCount="indefinite" path="M70 -16 L70 20"/></circle>
+              <circle r="3" fill="#00e5c0"><animateMotion dur="2.6s" repeatCount="indefinite" path="M130 42 C 200 42, 210 120, 244 132"/></circle>
+              <circle r="3" fill="#00e5c0"><animateMotion dur="2.6s" begin="0.87s" repeatCount="indefinite" path="M130 42 C 200 42, 210 120, 244 132"/></circle>
+              <circle r="3" fill="#00e5c0"><animateMotion dur="2.6s" begin="1.73s" repeatCount="indefinite" path="M130 42 C 200 42, 210 120, 244 132"/></circle>
+              <circle r="3" fill="#6b5cff"><animateMotion dur="2.2s" repeatCount="indefinite" path="M130 140 H244"/></circle>
+              <circle r="3" fill="#6b5cff"><animateMotion dur="2.2s" begin="0.73s" repeatCount="indefinite" path="M130 140 H244"/></circle>
+              <circle r="3" fill="#6b5cff"><animateMotion dur="2.2s" begin="1.47s" repeatCount="indefinite" path="M130 140 H244"/></circle>
+              <circle r="3" fill="#ff9f43"><animateMotion dur="2.6s" begin="0.4s" repeatCount="indefinite" path="M130 238 C 200 238, 210 152, 244 148"/></circle>
+              <circle r="3" fill="#ff9f43"><animateMotion dur="2.6s" begin="1.27s" repeatCount="indefinite" path="M130 238 C 200 238, 210 152, 244 148"/></circle>
+              <circle r="3" fill="#ff9f43"><animateMotion dur="2.6s" begin="2.13s" repeatCount="indefinite" path="M130 238 C 200 238, 210 152, 244 148"/></circle>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPLOYMENT ===================== -->
+<section id="deployment">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">O'rnatish jarayoni</span>
+      <h2>Bir marta tayyorlanadi, keyin to'liq offline ishlaydi</h2>
+      <p>sentriX ikki bosqichda yetkaziladi: tayyor paket internetli mashinada yig'iladi, so'ng sizning serveringizda tekshirilib o'rnatiladi — internetsiz. Hamma texnik ishni biz bajaramiz.</p>
+    </div>
+    <div class="how-grid">
+      <div class="steps reveal">
+        <div class="step">
+          <div class="num">1</div>
+          <div class="body">
+            <h4>Tayyor paket yig'iladi</h4>
+            <p>Barcha kerakli dasturlar, sozlamalar va xavfsizlik qoidalari internetli mashinada bitta paketga yig'iladi. Eng so'nggi tahdid qoidalari bilan yangilanadi.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div class="body">
+            <h4>Bitta xavfsiz faylga qadoqlanadi</h4>
+            <p>Hammasi bitta faylga jamlanadi va yaxlitlik tekshiruvi (SHA-256) bilan ta'minlanadi — paket yo'lda buzilmaganini isbotlaydi.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div class="body">
+            <h4>Sizning serveringizda o'rnatiladi</h4>
+            <p>Paket serveringizga ko'chiriladi, tekshiriladi va to'liq tizim internetsiz ishga tushiriladi. Barcha sozlash va xavfsizlik ishlarini biz bajaramiz.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div class="body">
+            <h4>Tekshirish va topshirish</h4>
+            <p>Barcha xizmatlar to'g'ri ishlayotgani tekshiriladi, dashboard ochiladi va tizim operatoringizga to'liq ishlaydigan holatda topshiriladi.</p>
+          </div>
+        </div>
+      </div>
+      <div class="aside reveal">
+        <div class="lab">Minimum talablar</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ubuntu Server 22.04 / 24.04</b> oddiy server, ekran shart emas</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span><b>2+ CPU, 4 GB RAM</b>, 8 GB RAM tavsiya qilinadi</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span><b>20 GB+ bo'sh disk</b>, ma'lumot ko'paysa disk ham oshadi</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span><b>Docker o'rnatilgan</b> bo'lishi — kerak bo'lsa biz yordam beramiz</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><span><b>Port mirror / SPAN</b> tarmoq trafigini ko'rish uchun</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="phases reveal">
+      <div class="phase"><div class="ph">ONLINE</div><h4>Tayyor paket</h4><p>Barcha dastur, sozlama va qoidalar bitta paketga yig'iladi.</p></div>
+      <div class="phase"><div class="ph">TRANSFER</div><h4>Xavfsiz ko'chirish</h4><p>USB, SCP yoki rsync orqali yaxlitlik tekshiruvi bilan uzatiladi.</p></div>
+      <div class="phase"><div class="ph">RESTORE</div><h4>O'rnatish</h4><p>Serveringizda internetsiz tekshiriladi va ishga tushiriladi.</p></div>
+      <div class="phase"><div class="ph">OPERATE</div><h4>Kuzatuv boshlanadi</h4><p>Hammasi LAN ichida lokal ishlaydi — ma'lumot tashqariga chiqmaydi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TECHNICAL SPECS ===================== -->
+<section id="specs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Texnik ma'lumot</span>
+      <h2>Tizim haqida</h2>
+      <p>sentriX bitta Ubuntu serverga Docker Compose orqali joylashadi. Wazuh single-node steki alohida compose bilan, Grafana/Prometheus/PostgreSQL/Suricata/proxy steki esa sentriX compose bilan boshqariladi.</p>
+    </div>
+    <div class="specs-grid">
+      <div class="spec-sheet reveal">
+        <div class="srow"><span class="k">OS</span><span class="v">Ubuntu Server 22.04 / 24.04</span></div>
+        <div class="srow"><span class="k">CPU</span><span class="v">2+ yadro</span></div>
+        <div class="srow"><span class="k">RAM</span><span class="v">≥ 4 GB <em>(8 GB tavsiya)</em></span></div>
+        <div class="srow"><span class="k">Disk</span><span class="v">20 GB+ bo'sh · SSD tavsiya</span></div>
+        <div class="srow"><span class="k">Tarmoq</span><span class="v">Port mirror/SPAN · admin subnet</span></div>
+        <div class="srow"><span class="k">Deployment</span><span class="v">Docker Compose v2 · single-node</span></div>
+        <div class="srow"><span class="k">Kirish</span><span class="v">Grafana :13000 · Wazuh :443</span></div>
+      </div>
+      <div class="stack reveal">
+        <div class="item"><span class="nm">Wazuh</span><span class="rl">Manager · Indexer · Dashboard</span><span class="vr">4.14.0</span></div>
+        <div class="item"><span class="nm">Suricata</span><span class="rl">Host network IDS · ET Open rules</span><span class="vr">eve.json</span></div>
+        <div class="item"><span class="nm">PostgreSQL</span><span class="rl">Nuclei results va CVE findings</span><span class="vr">16-alpine</span></div>
+        <div class="item"><span class="nm">Prometheus</span><span class="rl">Host metrikalari va service health</span><span class="vr">2.54.1</span></div>
+        <div class="item"><span class="nm">Grafana</span><span class="rl">Overview, logs, alerting</span><span class="vr">11.2.2</span></div>
+        <div class="item"><span class="nm">Nginx</span><span class="rl">sentriX proxy va lokal UI route</span><span class="vr">:13000</span></div>
+        <div class="item"><span class="nm">Alert receiver</span><span class="rl">Webhook alertlarni lokal logga yozadi</span><span class="vr">Python 3.12</span></div>
+      </div>
+    </div>
+    <div class="panels reveal">
+      <div class="lab">Dashboard ko'rsatadi</div>
+      <div class="panel-chips">
+        <span class="pchip"><b>DANGER ZONE</b> umumiy xavf holati</span>
+        <span class="pchip"><b>CPU / RAM / disk</b> metrikasi</span>
+        <span class="pchip"><b>Wazuh</b> alert trendi</span>
+        <span class="pchip"><b>Suricata</b> IDS alertlari</span>
+        <span class="pchip"><b>Nuclei</b> severity va CVE</span>
+        <span class="pchip"><b>Agentlar</b> bo'yicha alertlar</span>
+        <span class="pchip"><b>Alert log</b> /var/log/alerts.log</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SECURITY ===================== -->
+<section id="security">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Nega air-gapped</span>
+      <h2>Izolyatsiya dizaynning o'zida</h2>
+      <p>sentriX internetdan uzilgan muhitga moslangan: paket yaxlitligi tekshiriladi, servislar LAN ichida qoladi, kirish admin subnet bilan cheklanadi.</p>
+    </div>
+    <div class="sec-strip">
+      <div class="spill reveal"><div class="k">Offline bundle</div><p>Image, plugin, ruleset va konfiguratsiya bir paketga yig'iladi; server internetga chiqmasdan restore qilinadi.</p></div>
+      <div class="spill reveal"><div class="k">Lokal data</div><p>Wazuh indekslari, Nuclei natijalari, Prometheus metrikalari va alert loglar tashkilot serverida qoladi.</p></div>
+      <div class="spill reveal"><div class="k">Admin subnet</div><p>UFW sozlamasi dashboard va SSH kirishini faqat belgilangan admin tarmog'iga cheklash uchun tayyorlangan.</p></div>
+      <div class="spill reveal"><div class="k">Integrity</div><p>Bundle SHA-256 bilan tekshiriladi; production topshirishda default parollar va NTP alohida hardening qilinadi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Narxlar</span>
+      <h2>Tashkilotingizga mos variant</h2>
+      <p>sentriX paketlari infratuzilma hajmi, offline yangilanish chastotasi va qo'llab-quvvatlash darajasiga qarab shakllanadi.</p>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card reveal">
+        <div class="ptag">Pilot</div>
+        <h3>Demo deploy</h3>
+        <div class="desc">Mavjud tarmoq topologiyangizga moslab 1 serverda ishchi demo tayyorlanadi.</div>
+        <div class="amt"><b>$1,500</b><span>dan · litsenziyaga o'tsa hisobga olinadi</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Arxitektura va talablarni ko'rib chiqish</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Wazuh, Suricata, Grafana ishchi ko'rinishi</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Dashboard va log oqimlarini namoyish qilish</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Production baholash xulosasi</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Demo so'rash</a>
+      </div>
+
+      <div class="price-card featured reveal">
+        <div class="rec">Tavsiya etiladi</div>
+        <div class="ptag">Production</div>
+        <h3>On-premise litsenziya</h3>
+        <div class="desc">Air-gapped serverga to'liq offline bundle, restore va boshlang'ich hardening bilan topshiriladi.</div>
+        <div class="amt"><b>$5,000</b><span>dan · tashkilot hajmiga qarab</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Offline bundle va SHA-256 topshirish</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Wazuh, Suricata, Prometheus, Grafana sozlash</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Nuclei PostgreSQL datasource integratsiyasi</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Operator uchun topshirish hujjati</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Narx so'rash</a>
+      </div>
+
+      <div class="price-card reveal">
+        <div class="ptag">Qo'llab-quvvatlash</div>
+        <h3>Managed support</h3>
+        <div class="desc">Offline yangilanish paketlari, incident response yordami va operatorlarni o'qitish.</div>
+        <div class="amt"><b>$1,200</b><span>/ yil dan · SLA shartnoma</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>SLA bilan kafolatlangan qo'llab-quvvatlash</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Suricata ruleset va dashboard yangilanishlari</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Incident tekshirish va log tahlili yordami</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Operator treningi va kengaytirish rejasi</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Narx so'rash</a>
+      </div>
+
+    </div>
+
+    <div class="ptable-block reveal">
+      <h3 class="ptable-title">Narx ichida aniq nima bor — litsenziya</h3>
+      <p class="ptable-lead">Har bir ustun bir martalik to'lov. Quyida shu pulga aniq nima yetkazib berilishi ko'rsatilgan.</p>
+      <div class="ptable-scroll">
+        <table class="ptable matrix">
+          <thead>
+            <tr>
+              <th>Nima yetkazib beriladi</th>
+              <th class="num">Pilot / Demo</th>
+              <th class="num">Standard</th>
+              <th class="num hlcol">Enterprise</th>
+            </tr>
+            <tr class="pricerow">
+              <td data-label="Narx">Bir martalik narx</td>
+              <td data-label="Pilot" class="num">$1,500 – 3,000</td>
+              <td data-label="Standard" class="num">$5,000 – 8,000</td>
+              <td data-label="Enterprise" class="num hlcol">$12,000 – 20,000</td>
+            </tr>
+            <tr class="forrow">
+              <td data-label="Kim uchun">Kim uchun</td>
+              <td data-label="Pilot">Sotib olishdan oldin sinov</td>
+              <td data-label="Standard">Kichik / o'rta xususiy tashkilot</td>
+              <td data-label="Enterprise" class="hlcol">Davlat vazirlik · bank</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Nima">Joyida o'rnatish va topshirish</td>
+              <td data-label="Pilot" class="c"><span class="yes">✓</span></td>
+              <td data-label="Standard" class="c"><span class="yes">✓</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">Ishchi demo + arxitektura ko'rib chiqish</td>
+              <td data-label="Pilot" class="c"><span class="yes">✓</span></td>
+              <td data-label="Standard" class="c"><span class="yes">✓</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">Production baholash xulosasi</td>
+              <td data-label="Pilot" class="c"><span class="yes">✓</span></td>
+              <td data-label="Standard" class="c"><span class="yes">✓</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">To'liq offline bundle (Docker image, config, restore skript)</td>
+              <td data-label="Pilot" class="c"><span class="yes">✓</span></td>
+              <td data-label="Standard" class="c"><span class="yes">✓</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">SHA-256 yaxlitlik tekshiruvi bilan topshirish</td>
+              <td data-label="Pilot" class="c"><span class="yes">✓</span></td>
+              <td data-label="Standard" class="c"><span class="yes">✓</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">Wazuh · Suricata · Prometheus · Grafana sozlash</td>
+              <td data-label="Pilot" class="c"><span class="no">—</span></td>
+              <td data-label="Standard" class="c"><span class="yes">✓</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">Nuclei PostgreSQL datasource integratsiyasi</td>
+              <td data-label="Pilot" class="c"><span class="no">—</span></td>
+              <td data-label="Standard" class="c"><span class="yes">✓</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">Boshlang'ich hardening (parol almashtirish · UFW · NTP)</td>
+              <td data-label="Pilot" class="c"><span class="no">—</span></td>
+              <td data-label="Standard" class="c"><span class="yes">✓</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">Server / agent hajmi</td>
+              <td data-label="Pilot" class="c">1 server · sinov</td>
+              <td data-label="Standard" class="c">1 server · &lt;100 agent</td>
+              <td data-label="Enterprise" class="c hlcol">ko'p server · 200+ agent</td>
+            </tr>
+            <tr>
+              <td data-label="Nima">Ko'p subnet / segment / ko'p sensor</td>
+              <td data-label="Pilot" class="c"><span class="no">—</span></td>
+              <td data-label="Standard" class="c"><span class="no">—</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">HA (yuqori mavjudlik) konfiguratsiyasi</td>
+              <td data-label="Pilot" class="c"><span class="no">—</span></td>
+              <td data-label="Standard" class="c"><span class="no">—</span></td>
+              <td data-label="Enterprise" class="c hlcol"><span class="yes">✓</span></td>
+            </tr>
+            <tr>
+              <td data-label="Nima">Birinchi bepul support muddati</td>
+              <td data-label="Pilot" class="c">10 kun</td>
+              <td data-label="Standard" class="c">2 oy</td>
+              <td data-label="Enterprise" class="c hlcol">5 oy</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ptable-note">Litsenziya bitta air-gapped server steki uchun. Pilot to'lovi keyin litsenziyaga o'tsa, hisobga olinadi. Qo'shimcha sayt / filial — har biri litsenziya narxiga +60–70%.</p>
+    </div>
+
+    <div class="ptable-block reveal">
+      <h3 class="ptable-title">Texnik xizmat — yillik SLA</h3>
+      <div class="ptable-scroll">
+        <table class="ptable sla">
+          <thead>
+            <tr>
+              <th>Reja</th>
+              <th>Reaksiya vaqti (SLA)</th>
+              <th>Aloqa kanallari</th>
+              <th>Profilaktik tekshiruv</th>
+              <th>Qamrov</th>
+              <th class="num">Narx / yil</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Reja"><b>Basic</b></td>
+              <td data-label="Reaksiya">&lt; 24 ish soati</td>
+              <td data-label="Kanallar">Telegram</td>
+              <td data-label="Profilaktik">Oyiga 1 marta masofaviy tekshiruv</td>
+              <td data-label="Qamrov">Offline yangilanish paketi (ruleset, dashboard) · masofaviy yordam</td>
+              <td data-label="Narx" class="num">$1,200 – 2,000</td>
+            </tr>
+            <tr class="hl">
+              <td data-label="Reja"><b>Standard</b> <span class="pill">tavsiya</span></td>
+              <td data-label="Reaksiya">&lt; 8 ish soati</td>
+              <td data-label="Kanallar">Telegram · telefon</td>
+              <td data-label="Profilaktik">Haftada masofaviy + kvartalda joyida tekshiruv</td>
+              <td data-label="Qamrov">Basic hammasi + incident tahlili · config yordam · operator trening</td>
+              <td data-label="Narx" class="num">$2,500 – 4,000</td>
+            </tr>
+            <tr>
+              <td data-label="Reja"><b>Premium SLA</b></td>
+              <td data-label="Reaksiya">&lt; 2 soat</td>
+              <td data-label="Kanallar">Telegram · telefon · AnyDesk · video meeting</td>
+              <td data-label="Profilaktik">Har hafta tekshiruv + vaziyatga qarab joyida uchrashuv</td>
+              <td data-label="Qamrov">Standard hammasi + prioritet incident response · kengaytirish reja</td>
+              <td data-label="Narx" class="num">$5,000 – 8,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ptable-note">Reaksiya vaqti — qoplash soatlari ichidagi birinchi javob (Basic / Standard: ish kunlari; Premium: 5 ish kuni doimiy aloqa). Barcha rejalar 12 oy — uzaytiriladi; Premium ko'p yillik shartnoma mumkin. Birinchi yil support litsenziya bilan birga olinsa — 10–15% chegirma.</p>
+    </div>
+
+    <div class="ptable-block reveal">
+      <h3 class="ptable-title">Qo'shimcha xizmatlar</h3>
+      <div class="ptable-scroll">
+        <table class="ptable">
+          <thead>
+            <tr>
+              <th>Xizmat</th>
+              <th class="num">Narx</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Xizmat">Operator trening kuni</td>
+              <td data-label="Narx" class="num">$500 / kun</td>
+            </tr>
+            <tr>
+              <td data-label="Xizmat">Offline yangilanish paketi (SLA'siz mijoz)</td>
+              <td data-label="Narx" class="num">$800 – 1,500 / paket</td>
+            </tr>
+            <tr>
+              <td data-label="Xizmat">Maxsus dashboard / integratsiya</td>
+              <td data-label="Narx" class="num">$80 – 120 / soat</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="assure reveal">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Air-gapped · on-premise</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Ma'lumot 100% lokal qoladi</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Har bir reja bepul demo bilan</span>
+    </div>
+    <p class="risk reveal">Demo, litsenziya va support hajmi tashkilot infratuzilmasiga qarab aniqlanadi</p>
+  </div>
+</section>
+
+<!-- ===================== ABOUT / OWNER ===================== -->
+<section id="about">
+  <div class="wrap">
+    <div class="owner reveal">
+      <div>
+        <div class="avatar avatar-admin">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#00e5c0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-6.6 7-6.6s7 2.7 7 6.6"/></svg>
+        </div>
+        <h3>sentriX jamoasi</h3>
+        <div class="role">Mahsulot egasi</div>
+      </div>
+      <div>
+        <span class="eyebrow">Jamoa</span>
+        <p style="margin-top:18px">sentriX — Kiberxavfsizlik markazi (csec.uz) jamoasi tomonidan yopiq tarmoq muhitlari uchun ishlab chiqilayotgan monitoring mahsuloti. Loyiha Wazuh, Suricata, Prometheus, Grafana, PostgreSQL va Docker Compose asosida production deployment jarayonini avtomatlashtiradi.</p>
+        <p>Maqsad — alohida o'rnatiladigan ochiq kodli vositalarni yagona, offline ko'chiriladigan, tekshiriladigan va qo'llab-quvvatlanadigan on-premise mahsulotga aylantirish.</p>
+        <div class="links">
+          <a href="https://csec.uz" target="_blank" rel="noopener">csec.uz ↗</a>
+          <a href="#contact">Bog'lanish</a>
+          <a href="#deployment">Deploy jarayoni</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DOWNLOAD ===================== -->
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Yuklab olish</span>
+      <h2>Release paketi va yaxlitlik tekshiruvi</h2>
+      <p>Production topshirishda sentriX offline bundle va uning SHA-256 fayli birga beriladi. Paket ichida Docker image'lar, loyiha konfiguratsiyasi va restore skripti bo'ladi.</p>
+    </div>
+    <div class="dl reveal">
+      <div class="dl-row">
+        <div class="ver">sentriX offline bundle <span class="badge">Deploy</span></div>
+        <div class="meta">~2.5-4 GB · Ubuntu 22.04 / 24.04</div>
+        <div class="meta">SHA-256 checksum · Docker images</div>
+        <a href="#contact" class="btn btn-ghost">Paket so'rash</a>
+      </div>
+      <div class="dl-row">
+        <div class="ver">sentriX support package <span class="badge">On-premise</span></div>
+        <div class="meta">Offline updates · SLA · trening</div>
+        <div class="meta">Shartnoma asosida</div>
+        <a href="#contact" class="btn btn-primary">Narx so'rash</a>
+      </div>
+    </div>
+    <div class="dl-note" style="margin-top:14px;border:1px solid var(--line);border-radius:8px">
+      <span>$ sha256sum -c sentrix-offline-YYYYMMDD-HHMM.tar.gz.sha256</span>
+      <span style="color:var(--teal)">OK chiqmaguncha restore qilinmaydi</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Savollar</span>
+      <h2>Sotib olishdan oldin</h2>
+      <p>Eng ko'p beriladigan savollarga aniq javoblar.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal"><summary>Air-gapped muhitda yangilanishlar qanday boradi?</summary><div class="a">Yangilanishlar online mashinada tayyorlangan offline paket sifatida beriladi: Suricata ruleset, dashboard o'zgarishlari, plugin yoki image yangilanishlari checksum bilan ko'chiriladi.</div></details>
+      <details class="faq-item reveal"><summary>O'rnatish qanchalik murakkab?</summary><div class="a">Offline serverda Docker va Compose v2 tayyor bo'lsa, restore skripti image'larni yuklaydi, loyihani /opt/sentriX ga ochadi, Wazuh certlarini tayyorlaydi va compose stacklarni ishga tushiradi.</div></details>
+      <details class="faq-item reveal"><summary>Ma'lumotlarim qayerda saqlanadi?</summary><div class="a">Barcha ma'lumot 100% sizning serveringizda, lokal qoladi. Hech narsa tashqariga chiqmaydi — bu davlat va bank sektori uchun asosiy talab.</div></details>
+      <details class="faq-item reveal"><summary>Mavjud infratuzilmamga ulanadimi?</summary><div class="a">Ha. Wazuh agentlar endpointlardan log yig'adi, Suricata port mirror/SPAN trafikni tinglaydi, Nuclei natijalari esa PostgreSQL datasource orqali Grafana'da ko'rsatiladi.</div></details>
+      <details class="faq-item reveal"><summary>Default parollar production uchun xavfsizmi?</summary><div class="a">Yo'q. Restore tugagach Grafana, Wazuh va PostgreSQL parollari almashtiriladi, ichki NTP va firewall qoidalari tekshiriladi. Bu topshirish jarayonining majburiy qismi.</div></details>
+      <details class="faq-item reveal"><summary>Qo'llab-quvvatlash bormi?</summary><div class="a">Ha — SLA rejasi doirasida offline yangilanish paketlari, incident tekshirish, konfiguratsiya, operator treningi va kengaytirish yordami beriladi.</div></details>
+      <details class="faq-item reveal"><summary>Narx qanday belgilanadi?</summary><div class="a">Narx tashkilotingiz hajmi va tanlangan rejaga qarab moslashtiriladi. Eng yaxshi yo'l — bepul, majburiyatsiz demo so'rash.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-final reveal">
+      <span class="eyebrow" style="justify-content:center">Boshlash</span>
+      <h2 style="margin-top:18px">Tashkilotingiz uchun demo oling</h2>
+      <p>Air-gapped muhitingizga sentriX'ni qanday joylashtirish, qaysi interfeysdan trafik olish va qaysi dashboardlar kerakligini birga aniqlaymiz.</p>
+      <form class="demo-form" (submit)="submitDemo($event)">
+        <div class="df-row">
+          <label>Ism<input name="name" type="text" required autocomplete="name"></label>
+          <label>Tashkilot<input name="org" type="text" autocomplete="organization"></label>
+        </div>
+        <div class="df-row">
+          <label>Telefon yoki Telegram<input name="contact" type="text" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email"></label>
+        </div>
+        <label>Qisqacha — nima kerak?<textarea name="message" rows="3"></textarea></label>
+        <button type="submit" class="btn btn-primary df-submit">Bepul demo so'rash →</button>
+      </form>
+      <div class="df-alt">
+        <a href="https://t.me/csec_uz" target="_blank" rel="noopener">Telegram orqali yozish</a>
+        <span>·</span>
+        <a href="https://csec.uz" target="_blank" rel="noopener">csec.uz</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STICKY CTA ===================== -->
+<div class="stickybar" id="stickybar" aria-hidden="true">
+  <div class="wrap in">
+    <div class="msg">sentriX'ni <b>production demo</b>da ko'ring — offline deploy jarayonini ko'rsatamiz.</div>
+    <a href="#contact" class="btn btn-primary">Demo so'rash →</a>
+  </div>
+</div>
+
+<a href="#top" class="totop" id="totop" aria-label="Tepaga" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+</a>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap foot-in">
+    <div class="logo" style="font-size:18px">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="12" stroke="#00e5c0" stroke-opacity=".3" stroke-width="1"/>
+        <path d="M10 10 L22 22 M22 10 L10 22" stroke="#00e5c0" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="16" cy="16" r="2.2" fill="#00e5c0"/>
+      </svg>
+      <span class="word">sentri<span style="color:var(--teal)">X</span></span>
+    </div>
+    <div class="foot-links">
+      <a href="#features">Imkoniyatlar</a>
+      <a href="#deployment">Qanday ishlaydi</a>
+      <a href="#pricing">Narxlar</a>
+      <a href="#download">Yuklab olish</a>
+      <a href="#about">Biz haqimizda</a>
+    </div>
+    <div class="muted">© <span id="yr"></span> Kiberxavfsizlik markazi · csec.uz</div>
+  </div>
+</footer>
